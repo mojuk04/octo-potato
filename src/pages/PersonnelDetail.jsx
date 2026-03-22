@@ -1,20 +1,36 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 const PersonnelDetail = () => {
-  const { state: user } = useLocation();
-  console.log(user);
+  // const { state: personnel } = useLocation();
+  const navigate = useNavigate();
 
-  const goHome = useNavigate();
+  const { email } = useParams();
+
+  const [personnel, setPersonnel] = useState("");
+
+  useEffect(() => {
+    fetch(`https://randomuser.me/api/?results=7${email}`)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Something went wrong");
+        }
+        return res.json();
+      })
+      .then((data) => setPersonnel(data.results[0]))
+      .catch((err) => console.log(err));
+  }, [email]);
 
   return (
     <div className="personnel-detail">
-      <img src={user?.picture?.large} alt="Personnel Picture" />
-      <h3>
-        {user?.name?.first} {user?.name?.last} <p>{user?.email}</p>
-      </h3>
+      <img src={personnel?.picture?.large} alt="" />
+      <h2>
+        {personnel?.name?.first} {personnel?.name?.last}{" "}
+      </h2>
+      <p>{personnel?.email}</p>
       <div>
-        <button onClick={() => goHome(`/`)}> Go Home </button>
-        <button>Go Back</button>
+        <button onClick={() => navigate("/")}>Go Home</button>
+        <button onClick={() => navigate(-1)}>Go Back</button>
       </div>
     </div>
   );

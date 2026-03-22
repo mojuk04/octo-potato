@@ -13,6 +13,9 @@ const Navbar = () => {
         <NavLink to="contact" className="nav-link">
           Contact
         </NavLink>
+        <NavLink to="paths" className="nav-link">
+          Path
+        </NavLink>
       </div>
     </nav>
   );
