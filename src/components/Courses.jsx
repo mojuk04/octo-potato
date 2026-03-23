@@ -10,7 +10,7 @@ const Courses = () => {
           return (
             <div className="course-container" key={id}>
               <img src={img} alt="" />
-              <p>{name}</p>
+              <h3>{name}</h3>
               <p>{text}</p>
             </div>
           );
